@@ -90,7 +90,8 @@
   .nav nav a:hover{color:var(--ink)}
   .btn-ignite{background:transparent;color:var(--ink);border:1px solid var(--line);
     padding:9px 18px;font-size:11.5px;font-weight:600;letter-spacing:.24em;
-    text-transform:uppercase;min-height:38px}
+    text-transform:uppercase;min-height:38px;text-decoration:none;
+    display:inline-flex;align-items:center}
   .btn-ignite:hover{border-color:rgba(167,139,250,.75)}
   .x-link{display:inline-flex;align-items:center;justify-content:center;
     width:38px;height:38px;flex:none;color:var(--muted);text-decoration:none;
@@ -206,7 +207,7 @@
     border:1px solid rgba(255,255,255,.24);padding:18px 24px;min-height:56px;
     display:flex;align-items:center;justify-content:space-between;
     font-size:13px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
-    transition:border-color .25s}
+    text-decoration:none;transition:border-color .25s}
   .cta span[aria-hidden]{color:#a78bfa;letter-spacing:0}
   .cta:hover{border-color:rgba(167,139,250,.8)}
   .ca{margin-top:18px;border:1px solid var(--line);border-radius:999px;padding:8px 18px;
@@ -261,17 +262,9 @@
   .foot-x svg{width:13px;height:13px;fill:currentColor}
   .foot-x:hover{color:var(--ink)}
 
-  .toast{position:fixed;left:16px;right:16px;margin:0 auto;width:fit-content;
-    bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    transform:translateY(16px);z-index:80;background:#0a0a0a;border:1px solid var(--line);
-    color:var(--ink);padding:14px 22px;font-size:14px;opacity:0;pointer-events:none;
-    transition:.3s;max-width:92vw;text-align:center}
-  .toast.show{opacity:1;transform:translateY(0)}
-  .toast b{color:#b7a6ff;font-weight:600}
-
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .cta,.toast{transition:none}
+    .cta{transition:none}
     .hero-float,.hero-figure::before,.hero-float img.rim,.eye-glow,
     .embers span,.title-wrap::before,h1.title,h1.title .drip{animation:none}
     .embers{display:none}
@@ -290,7 +283,7 @@
       <a href="#guide">Guide</a>
     </nav>
     <a class="x-link" href="https://x.com/GloozyOnInk" target="_blank" rel="noopener noreferrer" aria-label="GLOOZY on X — @GloozyOnInk"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg></a>
-    <button class="btn-ignite" id="igniteBtn" type="button">Get GTD ↗</button>
+    <a class="btn-ignite" href="gtd.html">Get GTD ↗</a>
   </div>
 </header>
 
@@ -308,7 +301,7 @@
       <h1 class="title" aria-label="GLOOZY"><span class="ch" data-ch="G" aria-hidden="true">G</span><span class="ch" data-ch="L" aria-hidden="true">L</span><span class="ch" data-ch="O" aria-hidden="true">O</span><span class="ch" data-ch="O" aria-hidden="true">O<svg class="drip" viewBox="0 0 40 90" aria-hidden="true" focusable="false"><defs><linearGradient id="chromeDrip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4b0ff"/><stop offset=".45" stop-color="#8b5cf6"/><stop offset=".82" stop-color="#ffc95e"/><stop offset="1" stop-color="#7a3f00"/></linearGradient></defs><path d="M20 0C20 26 36 42 36 62a16 16 0 1 1-32 0C4 42 20 26 20 0Z" fill="url(#chromeDrip)"/><ellipse cx="14" cy="58" rx="4" ry="9" fill="#fff" opacity=".65"/></svg></span><span class="ch" data-ch="Z" aria-hidden="true">Z</span><span class="ch" data-ch="Y" aria-hidden="true">Y<svg class="drip short" viewBox="0 0 40 90" aria-hidden="true" focusable="false"><path d="M20 0C20 26 36 42 36 62a16 16 0 1 1-32 0C4 42 20 26 20 0Z" fill="url(#chromeDrip)"/><ellipse cx="14" cy="58" rx="4" ry="9" fill="#fff" opacity=".65"/></svg></span></h1>
     </div>
     <p class="tagline">Glossy flame spirits on Ink. <em>Stay lit.</em></p>
-    <button class="cta" id="igniteBtn2" type="button"><span>Get GTD</span><span aria-hidden="true">→</span></button>
+    <a class="cta" href="gtd.html"><span>Get GTD</span><span aria-hidden="true">→</span></a>
     <div class="ca">$GLOOZY · <b>contract TBA</b></div>
     <p class="stats"><b>1,111</b> supply &nbsp;·&nbsp; <b>5</b> tiers &nbsp;·&nbsp; Ink</p>
   </div>
@@ -348,8 +341,6 @@
   </div>
 </footer>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <script>
 (function(){
   "use strict";
@@ -375,16 +366,6 @@
       '<span class="rval">'+t.mult+'</span>';
     tl.appendChild(row);
   });
-
-  var toast = document.getElementById("toast"), toastTimer = null;
-  function ignite(){
-    toast.innerHTML = "GTD opens soon — <b>date TBA</b>.";
-    toast.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3200);
-  }
-  document.getElementById("igniteBtn").addEventListener("click", ignite);
-  document.getElementById("igniteBtn2").addEventListener("click", ignite);
 
   /* ---- living hero: embers + parallax ---- */
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
