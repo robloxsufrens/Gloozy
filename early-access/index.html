@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GLOOZY Early Access — Claim Your Pass</title>
+<meta name="description" content="Sign in with X, drop your Ink wallet, claim your GLOOZY early-access pass. 1,111 glossy flame creatures on Ink. Stay lit.">
+<link rel="canonical" href="https://gloozy.xyz/early-access/">
+<meta property="og:title" content="GLOOZY Early Access">
+<meta property="og:description" content="Claim your pass. 1,111 glossy flame creatures on Ink. Stay lit.">
+<meta property="og:image" content="https://gloozy.xyz/og.png">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#050308;color:#f5f0ff;font-family:system-ui,sans-serif;min-height:100vh;background-image:radial-gradient(60% 40% at 50% 0%,rgba(139,60,246,.35),transparent)}
+.wrap{max-width:640px;margin:0 auto;padding:28px 18px 60px}
+a{color:#ffb84d}.back{font-size:13px;letter-spacing:.15em;text-decoration:none;color:#cbb8ff}
+h1{font-size:clamp(40px,10vw,68px);font-weight:900;letter-spacing:.02em;line-height:1;margin:22px 0 6px;background:linear-gradient(180deg,#fff,#cfd6ff 35%,#a855f7 65%,#ffb84d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#cbb8ff;margin-bottom:22px;line-height:1.6}
+.card{background:rgba(30,16,52,.75);border:1px solid rgba(168,85,247,.45);border-radius:20px;padding:20px;margin-bottom:16px}
+.big{font-size:30px;font-weight:900}.big span{color:#ffb84d}
+.btn{display:inline-block;background:linear-gradient(90deg,#a855f7,#ff8a3d);color:#fff;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:999px;font-size:16px;border:0;cursor:pointer;text-align:center}
+.btn.ghost{background:transparent;border:1px solid rgba(168,85,247,.6);color:#e6dcff}
+.btn:disabled{opacity:.5;cursor:default}
+.full{display:block;width:100%}
+input{width:100%;background:#120826;border:1px solid rgba(168,85,247,.5);border-radius:12px;color:#fff;padding:14px;font-size:15px;margin:10px 0 14px;font-family:ui-monospace,monospace}
+.note{color:#9d8bc7;font-size:13px;margin-top:14px;line-height:1.6}
+.err{color:#ff8a8a;font-size:14px;margin-top:10px;min-height:18px}
+.steps{display:flex;gap:8px;margin-bottom:16px}
+.step{flex:1;text-align:center;font-size:12px;letter-spacing:.08em;color:#9d8bc7;padding:10px 4px;border:1px solid rgba(168,85,247,.25);border-radius:12px}
+.step.on{color:#fff;border-color:#a855f7;background:rgba(139,60,246,.25)}
+.pass{border-radius:20px;padding:22px;background:linear-gradient(135deg,#2a1052,#120826 55%,#3a1408);border:1px solid rgba(255,184,77,.55);position:relative;overflow:hidden}
+.pass img{width:96px;height:96px;object-fit:cover;border-radius:16px;float:right}
+.pass .k{font-size:12px;letter-spacing:.25em;color:#ffb84d}
+.pass .no{font-size:44px;font-weight:900;margin:6px 0}
+.pass .who{color:#e6dcff;font-weight:700}
+.pass .wal{color:#9d8bc7;font-family:ui-monospace,monospace;font-size:13px;word-break:break-all;margin-top:8px}
+.tier{display:inline-block;background:linear-gradient(90deg,#a855f7,#ff8a3d);border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;margin-top:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.row .btn{flex:1}
+.hidden{display:none}
+</style></head><body><div class="wrap">
+<a class="back" href="/">← GLOOZY</a>
+<h1>EARLY ACCESS</h1>
+<p class="sub">Sign in with X, drop your Ink wallet, claim your pass. <b>Pass #1–200 = GTD</b>, #201–300 = FCFS waitlist. Free mint · max 1/wallet · 1,111 on Ink.</p>
+
+<div class="steps">
+  <div class="step" id="s1">1 · SIGN IN X</div>
+  <div class="step" id="s2">2 · DROP WALLET</div>
+  <div class="step" id="s3">3 · GET PASS</div>
+</div>
+
+<div class="card">
+  <div class="big" id="counter">— <span>/ 300 passes</span></div>
+  <p class="note" id="counterNote">Checking registration…</p>
+</div>
+
+<div class="card hidden" id="soonBox">
+  <div class="big">Opening <span>soon</span></div>
+  <p class="note">Early-access registration is being wired up. Meanwhile the GTD tasks are live — follow, repost, and drop your wallet there.</p>
+  <p style="margin-top:16px"><a class="btn full" href="/gtd/">Go to GTD tasks →</a></p>
+</div>
+
+<div class="card hidden" id="loginBox">
+  <p style="line-height:1.6;color:#e6dcff">One X account = one pass. We only read your X handle to bind it to your wallet — no posting, no DMs.</p>
+  <p style="margin-top:16px"><a class="btn full" href="/api/auth/x">𝕏 Sign in with X</a></p>
+  <p class="note">Before you claim: follow <a href="https://x.com/intent/follow?screen_name=GloozyOnInk" target="_blank" rel="noopener">@GloozyOnInk</a> so you don't miss mint day.</p>
+</div>
+
+<div class="card hidden" id="registerBox">
+  <p style="line-height:1.6;color:#e6dcff">Signed in as <b id="who"></b>. Drop the Ink wallet you'll mint with — this wallet gets the allowlist spot, it can't be changed later.</p>
+  <input id="wallet" placeholder="0x…" autocomplete="off" spellcheck="false">
+  <button class="btn full" id="claimBtn">Claim my pass 🔥</button>
+  <div class="err" id="regErr"></div>
+</div>
+
+<div class="hidden" id="passBox">
+  <div class="pass">
+    <img src="/nft/gloozy-01.png" alt="GLOOZY">
+    <div class="k">GLOOZY / EARLY ACCESS PASS</div>
+    <div class="no" id="passNo">#—</div>
+    <div class="who" id="passWho">@—</div>
+    <span class="tier" id="passTier">GTD</span>
+    <div class="wal" id="passWallet"></div>
+  </div>
+  <div class="row">
+    <a class="btn" id="shareBtn" target="_blank" rel="noopener">Share on 𝕏</a>
+    <button class="btn ghost" id="dlBtn">Download pass</button>
+  </div>
+  <p class="note">You're in. Mint updates drop on <a href="https://x.com/GloozyOnInk" target="_blank" rel="noopener">@GloozyOnInk</a> — stay lit. 🔥</p>
+</div>
+
+<div class="err" id="pageErr"></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const show = id => $(id).classList.remove('hidden');
+function setStep(n){ [1,2,3].forEach(i => $('s'+i).classList.toggle('on', i <= n)); }
+
+const ERRORS = {
+  oauth_state_mismatch: 'Sign-in expired, try again.',
+  x_token_exchange_failed: 'X sign-in failed, try again.',
+  x_profile_failed: 'Could not read your X profile, try again.',
+  oauth_failed: 'Sign-in failed, try again.',
+  invalid_wallet: 'That wallet address does not look valid.',
+  wallet_already_registered: 'That wallet is already registered with another X account.',
+  registration_full: 'All passes are claimed. Registration is full.',
+  sign_in_with_x_first: 'Sign in with X first.'
+};
+const qErr = new URLSearchParams(location.search).get('error');
+if (qErr) $('pageErr').textContent = ERRORS[qErr] || 'Something went wrong, try again.';
+
+let myPass = null;
+function renderPass(r){
+  myPass = r;
+  setStep(3);
+  $('passNo').textContent = '#' + r.pass_no;
+  $('passWho').textContent = '@' + r.x_handle;
+  $('passTier').textContent = r.tier === 'GTD' ? 'GTD · GUARANTEED' : 'FCFS WAITLIST';
+  $('passWallet').textContent = r.wallet;
+  const text = 'I just claimed GLOOZY early-access pass #' + r.pass_no + ' 🔥\n\n1,111 glossy flame creatures melting on @inkonchain.\n\nClaim yours: gloozy.xyz/early-access/\n\nstay lit. @GloozyOnInk';
+  $('shareBtn').href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(text);
+  show('passBox');
+}
+
+async function load(){
+  let stats = null, me = null;
+  try { stats = await (await fetch('/api/stats')).json(); } catch(e) {}
+  try { me = await (await fetch('/api/me')).json(); } catch(e) {}
+
+  if (!stats || !stats.configured) {
+    $('counter').innerHTML = '300 <span>passes</span>';
+    $('counterNote').textContent = '200 GTD + 100 FCFS waitlist.';
+    setStep(1); show('soonBox'); return;
+  }
+  $('counter').innerHTML = stats.registered + ' <span>/ ' + stats.cap + ' passes claimed</span>';
+  $('counterNote').textContent = stats.open
+    ? 'Pass #1–' + stats.gtd_spots + ' = GTD guaranteed. After that, FCFS waitlist.'
+    : 'Registration closed — all passes claimed.';
+
+  if (me && me.registration) { renderPass(me.registration); return; }
+  if (!stats.open) { setStep(1); return; }
+  if (me && me.user) {
+    setStep(2);
+    $('who').textContent = '@' + me.user.x_handle;
+    show('registerBox');
+  } else {
+    setStep(1); show('loginBox');
+  }
+}
+
+$('claimBtn').addEventListener('click', async () => {
+  const wallet = $('wallet').value.trim();
+  $('regErr').textContent = '';
+  if (!/^0x[0-9a-fA-F]{40}$/.test(wallet)) { $('regErr').textContent = ERRORS.invalid_wallet; return; }
+  $('claimBtn').disabled = true; $('claimBtn').textContent = 'Claiming…';
+  try {
+    const res = await fetch('/api/register', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ wallet })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'register_failed');
+    $('registerBox').classList.add('hidden');
+    renderPass(data.registration);
+    load();
+  } catch(e) {
+    $('regErr').textContent = ERRORS[e.message] || 'Claim failed, try again.';
+    $('claimBtn').disabled = false; $('claimBtn').textContent = 'Claim my pass 🔥';
+  }
+});
+
+$('dlBtn').addEventListener('click', () => {
+  if (!myPass) return;
+  const c = document.createElement('canvas'); c.width = 1200; c.height = 675;
+  const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 1200, 675);
+  g.addColorStop(0, '#2a1052'); g.addColorStop(.55, '#120826'); g.addColorStop(1, '#3a1408');
+  x.fillStyle = g; x.fillRect(0, 0, 1200, 675);
+  x.fillStyle = '#ffb84d'; x.font = '700 34px system-ui'; x.fillText('GLOOZY / EARLY ACCESS PASS', 70, 110);
+  x.fillStyle = '#ffffff'; x.font = '900 170px system-ui'; x.fillText('#' + myPass.pass_no, 64, 300);
+  x.font = '700 52px system-ui'; x.fillText('@' + myPass.x_handle, 70, 400);
+  x.fillStyle = '#ffb84d'; x.font = '800 44px system-ui';
+  x.fillText(myPass.tier === 'GTD' ? 'GTD · GUARANTEED' : 'FCFS WAITLIST', 70, 480);
+  x.fillStyle = '#9d8bc7'; x.font = '32px monospace'; x.fillText(myPass.wallet, 70, 570);
+  x.fillStyle = '#e6dcff'; x.font = '700 34px system-ui'; x.fillText('1,111 on Ink · stay lit 🔥', 70, 630);
+  const img = new Image();
+  img.onload = () => { x.drawImage(img, 850, 90, 280, 280); save(); };
+  img.onerror = save;
+  img.src = '/nft/gloozy-01.png';
+  function save(){
+    const a = document.createElement('a');
+    a.download = 'gloozy-pass-' + myPass.pass_no + '.png';
+    a.href = c.toDataURL('image/png'); a.click();
+  }
+});
+
+load();
+</script></body></html>
